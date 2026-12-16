@@ -81,27 +81,9 @@ CI-style run with coverage:
 uv run pytest --cov-report term --cov-report xml:coverage.xml --cov=myskoda
 ```
 
-### Run a single test file
+### Run a subset of tests
 
-```bash
-uv run pytest tests/test_utils.py
-```
-
-### Run a single test function
-
-```bash
-uv run pytest tests/test_utils.py::test_async_debounce
-```
-
-### Run tests by keyword expression
-
-```bash
-uv run pytest -k debounce
-```
-
-### Run a single async-heavy test with logs visible
-
-Pytest logging is already enabled in `pyproject.toml`, so this is often enough:
+Pytest logging is enabled in `pyproject.toml` (`log_cli = true`), so a single test shows its logs without extra flags:
 
 ```bash
 uv run pytest tests/test_rest_api.py::test_get_info
@@ -186,7 +168,7 @@ Follow the existing code, not generic Python advice.
 - Use `await` directly rather than storing unnecessary intermediate coroutines
 - Follow the repository's use of `asyncio.timeout(...)` for request timeout handling
 - When scheduling background work, be explicit and consistent with existing task-management patterns
-- Tests for async code typically use `@pytest.mark.asyncio`
+- pytest-asyncio runs in `auto` mode (`pyproject.toml`), so async tests need no `@pytest.mark.asyncio` marker; many existing tests still carry it
 
 ### Error Handling
 
